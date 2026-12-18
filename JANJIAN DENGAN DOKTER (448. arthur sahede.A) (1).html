@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS Harapan Sehat — Layanan Kesehatan Terpadu</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --emergency: #dc2626;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --white: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Emergency Bar */
+    .top-bar {
+      background-color: var(--emergency);
+      color: var(--white);
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      text-align: center;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-box {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .hero-box h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-box ul {
+      list-style: none;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .hero-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.75rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Doctor Schedule Table */
+    .table-wrap {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Appointment Form */
+    .form-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 680px) {
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <strong>IGD 24 Jam:</strong> (021) 555-0199 &nbsp;|&nbsp; <strong>Ambulans Darurat:</strong> 119 / (021) 555-0118
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">RS Harapan Sehat</a>
+      <nav>
+        <ul>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#jadwal">Jadwal Dokter</a></li>
+          <li><a href="#janji-temu">Daftar Janji Temu</a></li>
+        </ul>
+      </nav>
+      <a href="#janji-temu" class="btn">Buat Janji</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Perawatan Medis Tepercaya untuk Keluarga Anda</h1>
+        <p>Didukung dokter spesialis, fasilitas diagnostik modern, dan layanan rawat jalan maupun rawat inap yang nyaman setiap hari.</p>
+        <a href="#janji-temu" class="btn">Daftar Rawat Jalan</a>
+      </div>
+      <div class="hero-box">
+        <h2>Informasi Operasional</h2>
+        <ul>
+          <li><strong>IGD &amp; Rawat Inap:</strong> Buka 24 Jam (Senin–Minggu)</li>
+          <li><strong>Poliklinik Spesialis:</strong> Senin–Sabtu, 08.00–20.00 WIB</li>
+          <li><strong>Laboratorium &amp; Radiologi:</strong> Buka 24 Jam</li>
+          <li><strong>Alamat:</strong> Jl. Kesehatan Raya No. 45</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="section-header">
+      <h2>Layanan &amp; Poliklinik</h2>
+      <p>Berbagai unit layanan kesehatan untuk kebutuhan pemeriksaan dan perawatan</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Poli Umum &amp; MCU</h3>
+        <p>Pemeriksaan kesehatan rutin, surat keterangan sehat, dan paket Medical Check-Up berkala.</p>
+      </div>
+      <div class="card">
+        <h3>Poli Anak</h3>
+        <p>Pemantauan tumbuh kembang, imunisasi anak, serta penanganan infeksi dan keluhan pediatrik.</p>
+      </div>
+      <div class="card">
+        <h3>Poli Penyakit Dalam</h3>
+        <p>Konsultasi dan pengelolaan kondisi medis dewasa seperti hipertensi, diabetes, dan gangguan pencernaan.</p>
+      </div>
+      <div class="card">
+        <h3>Laboratorium &amp; Farmasi</h3>
+        <p>Cek darah lengkap, urinalisis, radiologi dasar, serta apotek internal untuk pengambilan obat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="jadwal">
+    <div class="section-header">
+      <h2>Jadwal Praktik Dokter</h2>
+      <p>Contoh jadwal praktik dokter spesialis (sesuaikan dengan data asli rumah sakit)</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Dokter</th>
+            <th>Spesialisasi</th>
+            <th>Hari</th>
+            <th>Jam Praktik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>dr. Arthur sahede, Sp.PD</td>
+            <td>Penyakit Dalam</td>
+            <td>Senin, Rabu, Jumat</td>
+            <td>09.00 – 13.00</td>
+          </tr>
+          <tr>
+            <td>dr. Fitri Amalia, Sp.A</td>
+            <td>Kesehatan Anak</td>
+            <td>Selasa, Kamis, Sabtu</td>
+            <td>10.00 – 14.00</td>
+          </tr>
+          <tr>
+            <td>dr. Jumriani, Sp.JP</td>
+            <td>Jantung &amp; Pembuluh Darah</td>
+            <td>Senin &amp; Kamis</td>
+            <td>15.00 – 18.00</td>
+          </tr>
+          <tr>
+            <td>dr. Esti Rosiani, MARS</td>
+            <td>Poli Umum &amp; MCU</td>
+            <td>Senin – Sabtu</td>
+            <td>08.00 – 15.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="janji-temu">
+    <div class="section-header">
+      <h2>Pendaftaran Janji Temu</h2>
+      <p>Lengkapi data pasien untuk mengajukan jadwal kunjungan poliklinik</p>
+    </div>
+    <div class="form-card">
+      <form action="#" method="get">
+        <div class="form-grid">
+          <div>
+            <label for="nama-pasien">Nama Lengkap Pasien</label>
+            <input type="text" id="nama-pasien" name="nama_pasien" placeholder="Sesuai KTP / kartu identitas" required="">
+          </div>
+          <div>
+            <label for="no-hp">Nomor Telepon / WhatsApp</label>
+            <input type="tel" id="no-hp" name="no_hp" placeholder="08xxxxxxxxxx" required="">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="poli">Pilih Poliklinik</label>
+            <select id="poli" name="poli">
+              <option value="umum">Poli Umum &amp; MCU</option>
+              <option value="anak">Poli Anak</option>
+              <option value="penyakit-dalam">Poli Penyakit Dalam</option>
+              <option value="jantung">Poli Jantung</option>
+            </select>
+          </div>
+          <div>
+            <label for="tgl-kunjungan">Tanggal Kunjungan</label>
+            <input type="date" id="tgl-kunjungan" name="tgl_kunjungan" required="">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label for="keluhan">Keluhan Singkat</label>
+          <textarea id="keluhan" name="keluhan" rows="3" placeholder="Tuliskan keluhan utama atau keperluan kontrol..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Kirim Permintaan Janji Temu</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 RS Harapan Sehat. Template HTML &amp; CSS untuk keperluan demonstrasi.</p>
+  </footer>
+
+</body></html>
